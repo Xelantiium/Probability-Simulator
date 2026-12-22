@@ -24,6 +24,7 @@ def monty_hall(switch=False, trials=100000):
                 wins += 1
         else: #* consider if there was a switch
 
+            # choose a door that isn't the original chosen door or the opened door
             door_choice = [
                 door
                 for door in range(3)
@@ -37,7 +38,3 @@ def monty_hall(switch=False, trials=100000):
 
 
     return wins / trials
-
-
-
-print(monty_hall(True))
