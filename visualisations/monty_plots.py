@@ -28,42 +28,35 @@ def convergence_plot(trials, stay_rates, switch_rates):
 
     plt.show()
 
-def absolute_error_plot(trials, stay_rates, switch_rates):
+def absolute_error_plot(trials, stay_rates):
     #* error plot to understand how increasing the number simulations affects the accuracy
 
     #* calculate error
     # write expected probabilities
     expected_stay = 1/3
-    expected_switch = 2/3
 
     # come up with error lists
     stay_error = []
-    switch_error = []
 
     for i in range(len(trials)):
         # stay
         stay = abs(expected_stay - stay_rates[i])
         stay_error.append(stay)
 
-        # switch
-        switch = abs(expected_switch - switch_rates[i])
-        switch_error.append(switch)
-
     #* plot the error
 
     plt.figure(figsize=(10, 6))
 
     # plot the data
-    plt.plot(trials, stay_error, label="Stay Error")
-    plt.plot(trials, switch_error, label="Switch Error")
+    plt.plot(trials, stay_error, label="Absolute error")
 
     # change x and y scales
     plt.xscale("log")
     plt.yscale('log')
 
-    # add a trendline
-    trend = 1 / np.sqrt(trials)
-    plt.plot(trials, trend, label='1/sqrt(trials)', linestyle='--')
+    # add the theoretical line of error
+    trend = np.sqrt( 2 / (9 * trials)) # this uses the standard error specifically for monty hall
+    plt.plot(trials, trend, label='standard error', linestyle='--')
 
     # label everything
     plt.xlabel("Number of simulations")

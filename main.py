@@ -42,7 +42,7 @@ def main():
 
     # plot the current data
     mp.convergence_plot(trials, stay_rates, switch_rates) # convergence
-    mp.absolute_error_plot(trials, stay_rates, switch_rates) # error
+    mp.absolute_error_plot(trials, stay_rates) # error
 
     # gather the data for the variability plot
     number_of_runs = 1000
