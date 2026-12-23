@@ -11,13 +11,17 @@ import visualisations.monty_plots as mp
 
 def main():
     # print and ask for default seed
-    print("SIMULATIONS LAB")
-    print("===================\n\n")
+    print(" ===== SIMULATIONS LAB ===== ")
+    print("=============================\n")
+    print("It will run in the following order:\n",
+          '1. Monty Hall problem\n',
+          '2. Birthday Paradox\n',
+          '3. Dice Probability\n')
 
     rng_seed = int(input("Enter the RNG seed (default=1): ").strip() or 1) 
 
     #* monty hall
-    # come up with the the trial numbers, stay rates and switch rates
+    # come up with the the trial numbers, stay rates, switch rates
     trials = []
     stay_rates = []
     switch_rates = []
@@ -35,9 +39,22 @@ def main():
         switch = monty_hall(True, trial_num, rng_seed)
         switch_rates.append(switch)
 
-    # plot the data
-    mp.convergence_plot(trials, stay_rates, switch_rates)
-    mp.absolute_error_plot(trials, stay_rates, switch_rates)
+    # plot the current data
+    mp.convergence_plot(trials, stay_rates, switch_rates) # convergence
+    mp.absolute_error_plot(trials, stay_rates, switch_rates) # error
+
+    # gather the data for the variability plot
+    number_of_simulations = 1000
+    rng_seeds = np.random.randint(1, 10000000, size=number_of_simulations)
+    trial_count = 10000
+    switch_rates = []
+
+    for trial_rng_seed in rng_seeds:
+        switch_rate = monty_hall(True, trial_count, trial_rng_seed)
+        switch_rates.append(switch_rate)
+
+    # plot variability results
+    mp.variability_plot(switch_rates)
 
 
     #* dice probability
