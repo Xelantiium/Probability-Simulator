@@ -13,14 +13,16 @@ import visualisations.dice_plots as dp
 
 def main():
     # print and ask for default seed
-    print(" ===== SIMULATIONS LAB ===== ")
-    print("=============================\n")
+    print(" ======== SIMULATIONS LAB ======== ")
+    print("===================================\n")
     print("It will run in the following order:\n",
           '1. Monty Hall problem\n',
           '2. Birthday Paradox\n',
           '3. Dice Probability\n')
 
     rng_seed = int(input("Enter the RNG seed (default=1): ").strip() or 1) 
+
+    print("\n1. Monty Hall Simulations\n")
 
     #* monty hall
     # come up with the the stay rates, switch rates
@@ -29,6 +31,9 @@ def main():
 
     # generate trial number values
     trials = np.logspace(1, 5, 100, dtype=int)
+
+    # print the first type of plot - in case there are delays so the user sees it first.
+    print('a. Convergence plot. (this may take awhile...)')
 
     # generate switch and stay data
     for trial_num in trials:
@@ -42,9 +47,12 @@ def main():
 
     # plot the current data
     mp.convergence_plot(trials, stay_rates, switch_rates) # convergence
+
+    print('b. Error plot.')
     mp.absolute_error_plot(trials, stay_rates) # error
 
     # gather the data for the variability plot
+    print('c. Variability plot (this may take awhile...)')
     number_of_runs = 1000
     trials_per_run = 10000
     rng = np.random.default_rng(rng_seed)
@@ -60,6 +68,8 @@ def main():
     mp.variability_plot(switch_rates)
 
     #* birthday paradox
+    print('\n2. Birthday Paradox Simulations\n')
+    print('Probability plot (this may take awhile...)')
     # come up with the number of people, trials and the list of probabilities
     max_number_of_people = 60
     trials = 100000
@@ -73,6 +83,8 @@ def main():
     bp.birthday_plot(max_number_of_people, birthday_probability)
 
     #* dice probability
+    print('\n3. Dice Sum Simulations\n')
+    print('Dice Distribution\n')
     # come up with the number of trials for the dice
     trials = 100000
 
