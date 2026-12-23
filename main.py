@@ -8,6 +8,7 @@ from simulations.dice_simulation import dice_simulation
 
 # import the plotting
 import visualisations.monty_plots as mp
+import visualisations.birthday_plots as bp
 
 def main():
     # print and ask for default seed
@@ -56,10 +57,21 @@ def main():
     # plot variability results
     mp.variability_plot(switch_rates)
 
+    #* birthday paradox
+    max_number_of_people = 60
+    trials = 100000
+    birthday_probability = []
+
+    for p in range(2, max_number_of_people+1):
+        prob = birthday_paradox(p, trials, rng_seed)
+        birthday_probability.append(prob)
+
+    bp.birthday_plot(max_number_of_people, birthday_probability)
+
 
     #* dice probability
     # come up with the number of trials
-    trials = pow(10, 6)
+    trials = 100000
 
     
 
