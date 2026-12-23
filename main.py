@@ -23,8 +23,7 @@ def main():
     rng_seed = int(input("Enter the RNG seed (default=1): ").strip() or 1) 
 
     #* monty hall
-    # come up with the the trial numbers, stay rates, switch rates
-    trials = []
+    # come up with the the stay rates, switch rates
     stay_rates = []
     switch_rates = []
 
@@ -46,13 +45,15 @@ def main():
     mp.absolute_error_plot(trials, stay_rates, switch_rates) # error
 
     # gather the data for the variability plot
-    number_of_simulations = 1000
-    rng_seeds = np.random.randint(1, 10000000, size=number_of_simulations)
-    trial_count = 10000
+    number_of_runs = 1000
+    trials_per_run = 10000
+    rng = np.random.default_rng(rng_seed)
+    rng_seeds = rng.integers(1, 10_000_000, size=number_of_runs)
+
     switch_rates = []
 
     for trial_rng_seed in rng_seeds:
-        switch_rate = monty_hall(True, trial_count, trial_rng_seed)
+        switch_rate = monty_hall(True, trials_per_run, trial_rng_seed)
         switch_rates.append(switch_rate)
 
     # plot variability results
