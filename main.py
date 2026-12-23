@@ -9,6 +9,7 @@ from simulations.dice_simulation import dice_simulation
 # import the plotting
 import visualisations.monty_plots as mp
 import visualisations.birthday_plots as bp
+import visualisations.dice_plots as dp
 
 def main():
     # print and ask for default seed
@@ -58,22 +59,27 @@ def main():
     mp.variability_plot(switch_rates)
 
     #* birthday paradox
+    # come up with the number of people, trials and the list of probabilities
     max_number_of_people = 60
     trials = 100000
     birthday_probability = []
 
+    # calculates the probabilities from 2 to max number of people
     for p in range(2, max_number_of_people+1):
         prob = birthday_paradox(p, trials, rng_seed)
         birthday_probability.append(prob)
 
     bp.birthday_plot(max_number_of_people, birthday_probability)
 
-
     #* dice probability
-    # come up with the number of trials
+    # come up with the number of trials for the dice
     trials = 100000
 
-    
+    # get the dice roll probabilities
+    sum_probabilities = dice_simulation(trials)
+
+    # plot the data onto a histogram
+    dp.dice_sum_distribution(sum_probabilities)
 
 if __name__ == "__main__":
     main()

@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 
-def birthday_plot(probabilities):
+def dice_sum_distribution(probabilities):
     #* plot of probability changing as the number of people change
 
     # create the figure
@@ -10,14 +10,13 @@ def birthday_plot(probabilities):
     plt.bar(probabilities.keys(), probabilities.values())
 
     # label everything
-    plt.xticks(2, 13)
-    plt.xlabel("Sum")
+    plt.xticks(range(2,13))
+    plt.xlabel("Dice Sum")
     plt.ylabel("Probability")
     plt.title("Two Dice Probability Distribution")
 
     # show the plot
-    plt.grid()
-    plt.legend()
+    plt.grid(alpha = 0.75)
 
     plt.show()
 
